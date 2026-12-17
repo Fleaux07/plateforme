@@ -7,7 +7,7 @@
 <meta name="description" content="Des jeux vidéo en ligne, jouables directement dans le navigateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Grandstander:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@96,75,800&family=Grandstander:wght@500;800&display=swap">
 <style>
 :root { color-scheme: light; --encre: #17181c; }
 * { box-sizing: border-box; min-width: 0; }
@@ -16,10 +16,11 @@ header { padding: clamp(32px, 7vh, 72px) 16px clamp(24px, 4vh, 40px); text-align
 h1 { margin: 0; font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
 header p { margin: 10px 0 0; }
 
-/* Un jeu seul est affiché en grand ; dès le deuxième, on passe en grille de bannières. */
+/* Un jeu seul est affiché en grand, deux jeux se partagent la largeur, ensuite trois par ligne. */
 #jeux { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; max-width: 1320px; margin: auto; padding: 0 max(16px, 2vw) 56px; list-style: none; }
 #jeux li { flex: 0 1 400px; }
 #jeux li:only-child { flex-basis: 900px; }
+@media (min-width: 861px) { #jeux li:first-child:nth-last-child(2), #jeux li:first-child:nth-last-child(2) + li { flex-basis: min(600px, calc(50% - 11px)); } }
 
 .carte { container-type: inline-size; position: relative; display: grid; place-items: center; aspect-ratio: 2.7; overflow: hidden; border: 3px solid var(--encre); border-radius: 16px; background: #dfe3e6; color: #fff; text-decoration: none; transition: transform .18s ease; }
 li:only-child .carte { border-width: 4px; border-radius: 24px; }
@@ -28,6 +29,8 @@ li:only-child .carte { border-width: 4px; border-radius: 24px; }
 .carte:focus-visible { outline: 4px solid #2f6fed; outline-offset: 4px; }
 .carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 h2 { position: relative; max-width: 46%; margin: 0; font: 400 10.8cqw/1.08 Anton, Impact, sans-serif; text-align: center; text-transform: uppercase; -webkit-text-stroke: 1.5cqw var(--encre); paint-order: stroke fill; }
+/* Lettrage propre à un jeu (champ « style » de la liste) */
+.incognito h2 { font: 800 13cqw/1 "Bricolage Grotesque", Impact, sans-serif; font-stretch: 75%; letter-spacing: .01em; translate: 0 -4cqw; text-transform: none; -webkit-text-stroke-color: #1d3a63; }
 
 @media (max-width: 860px) { #jeux li { flex-basis: calc(50% - 11px); } }
 @media (max-width: 560px) { #jeux { gap: 14px; } #jeux li, #jeux li:only-child { flex-basis: 100%; } }
@@ -50,6 +53,12 @@ const jeux = [
     lien: "https://nextbot-854t.onrender.com/",
     image: "images/nextbot-run.svg",
   },
+  {
+    nom: "Incognito",
+    lien: "https://nextbot-run.onrender.com/",
+    image: "images/incognito.svg",
+    style: "incognito",
+  },
 ];
 
 const liste = document.getElementById("jeux");
@@ -58,7 +67,7 @@ for (const jeu of jeux) {
   const carte = document.createElement("a");
   const image = document.createElement("img");
   const titre = document.createElement("h2");
-  carte.className = "carte";
+  carte.className = `carte ${jeu.style ?? ""}`;
   carte.href = jeu.lien;
   image.src = jeu.image;
   image.alt = "";
