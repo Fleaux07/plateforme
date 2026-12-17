@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateforme de jeux</title>
+<meta name="description" content="Des jeux vidéo en ligne, jouables directement dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Grandstander:wght@500;800&display=swap">
+<style>
+:root { color-scheme: light; --encre: #17181c; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--encre); font: 500 18px/1.4 Grandstander, "Trebuchet MS", sans-serif; }
+header { padding: clamp(32px, 7vh, 72px) 16px clamp(24px, 4vh, 40px); text-align: center; }
+h1 { margin: 0; font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+header p { margin: 10px 0 0; }
+
+/* Un jeu seul est affiché en grand ; dès le deuxième, on passe en grille de bannières. */
+#jeux { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; max-width: 1320px; margin: auto; padding: 0 max(16px, 2vw) 56px; list-style: none; }
+#jeux li { flex: 0 1 400px; }
+#jeux li:only-child { flex-basis: 900px; }
+
+.carte { container-type: inline-size; position: relative; display: grid; place-items: center; aspect-ratio: 2.7; overflow: hidden; border: 3px solid var(--encre); border-radius: 16px; background: #dfe3e6; color: #fff; text-decoration: none; transition: transform .18s ease; }
+li:only-child .carte { border-width: 4px; border-radius: 24px; }
+.carte:hover { transform: scale(1.025) rotate(-.6deg); }
+.carte:active { transform: scale(.99); }
+.carte:focus-visible { outline: 4px solid #2f6fed; outline-offset: 4px; }
+.carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+h2 { position: relative; max-width: 46%; margin: 0; font: 400 10.8cqw/1.08 Anton, Impact, sans-serif; text-align: center; text-transform: uppercase; -webkit-text-stroke: 1.5cqw var(--encre); paint-order: stroke fill; }
+
+@media (max-width: 860px) { #jeux li { flex-basis: calc(50% - 11px); } }
+@media (max-width: 560px) { #jeux { gap: 14px; } #jeux li, #jeux li:only-child { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .carte { transition: none; } .carte:hover, .carte:active { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Plateforme de jeux</h1>
+  <p>Clique sur un jeu pour y jouer</p>
+</header>
+<main><ul id="jeux"></ul></main>
+
+<script>
+// Pour ajouter un jeu : copie un bloc { ... } et mets son image dans le dossier images.
+// Format d'image conseillé : 1200 x 444, avec le centre dégagé pour le titre.
+const jeux = [
+  {
+    nom: "Nextbot Run",
+    lien: "https://nextbot-854t.onrender.com/",
+    image: "images/nextbot-run.svg",
+  },
+];
+
+const liste = document.getElementById("jeux");
+for (const jeu of jeux) {
+  const li = document.createElement("li");
+  const carte = document.createElement("a");
+  const image = document.createElement("img");
+  const titre = document.createElement("h2");
+  carte.className = "carte";
+  carte.href = jeu.lien;
+  image.src = jeu.image;
+  image.alt = "";
+  titre.textContent = jeu.nom;
+  carte.append(image, titre);
+  li.append(carte);
+  liste.append(li);
+}
+</script>
+</body>
+</html>

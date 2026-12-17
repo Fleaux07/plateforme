@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 90 1200 444" width="1200" height="444">
+  <defs>
+    <linearGradient id="ciel" x2="0" y2="1"><stop stop-color="#56677d"/><stop offset="1" stop-color="#b9c4c9"/></linearGradient>
+    <linearGradient id="sol" x2="0" y2="1"><stop stop-color="#7c9560"/><stop offset="1" stop-color="#3f5a35"/></linearGradient>
+    <radialGradient id="peau" cx=".35" cy=".3" r=".8"><stop stop-color="#ffe95c"/><stop offset="1" stop-color="#f5ab12"/></radialGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#ciel)"/>
+  <path d="M0 270h90v-50h120v30h130v-70h90v60h180v-40h130v50h160v-80h110v60h190v110H0z" fill="#98a6ae"/>
+  <rect y="320" width="1200" height="280" fill="url(#sol)"/>
+  <!-- immeuble en briques -->
+  <path d="M0 40l190 60v290L0 450z" fill="#a4503c"/><path d="M190 100l60 24v246l-60 20z" fill="#70342a"/>
+  <path d="M0 110l190 44M0 180l190 28M0 250l190 12M0 320l190-4M0 390l190-20" stroke="#82392c" stroke-width="5"/>
+  <path d="M40 150l50 11v66l-50-6zM120 168l40 9v58l-40-5z" fill="#2b3340"/>
+  <!-- blocs de béton -->
+  <path d="M930 250l150-24 120 30v190l-120 24-150-40z" fill="#a9adab"/><path d="M930 250l150 34v186l-150-40z" fill="#7f8584"/><path d="M930 250l150-24 120 30-120 28z" fill="#d0d3cf"/>
+  <path d="M640 290l90-12 70 14v66l-70 12-90-16z" fill="#a9adab"/><path d="M640 290l90 16v64l-90-16z" fill="#858b8a"/><path d="M640 290l90-12 70 14-70 14z" fill="#d0d3cf"/>
+  <!-- ombres au sol -->
+  <ellipse cx="179" cy="508" rx="160" ry="15" fill="#2d4327"/><ellipse cx="1000" cy="500" rx="84" ry="11" fill="#2d4327"/>
+  <!-- nextbot -->
+  <g transform="translate(-160 60) scale(.8) rotate(7 420 310)">
+    <circle cx="420" cy="310" r="218" fill="#14161a"/><circle cx="420" cy="310" r="206" fill="url(#peau)"/>
+    <path d="M270 188q40-44 92-26M478 160q54-16 92 30" fill="none" stroke="#14161a" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="338" cy="246" r="56" fill="#fff" stroke="#14161a" stroke-width="8"/><circle cx="504" cy="246" r="56" fill="#fff" stroke="#14161a" stroke-width="8"/>
+    <circle cx="360" cy="256" r="17" fill="#14161a"/><circle cx="526" cy="256" r="17" fill="#14161a"/>
+    <ellipse cx="420" cy="400" rx="84" ry="78" fill="#4b0f16" stroke="#14161a" stroke-width="8"/>
+    <path d="M356 356q64-32 128 0l-6 22q-58-18-116 0z" fill="#fff"/>
+    <path d="M366 446q54-50 108 0-54 46-108 0z" fill="#e5495a"/>
+  </g>
+  <!-- joueur en fuite -->
+  <g transform="translate(225 8) scale(.92)">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M806 428l-34 52-58 6" stroke="#1d2a44" stroke-width="30"/><path d="M714 486l-8-18" stroke="#14161a" stroke-width="24"/>
+    <path d="M836 318l-50 34-38-28" stroke="#a82a20" stroke-width="22"/>
+    <path d="M842 326l-32 96" stroke="#e23d2e" stroke-width="54"/>
+    <path d="M814 430l54 36-18 66" stroke="#2c4170" stroke-width="32"/><path d="M850 538l30 2" stroke="#14161a" stroke-width="24"/>
+    <path d="M846 322l28 50 48-20" stroke="#f05a45" stroke-width="22"/><path d="M922 352l8-5" stroke="#e8b48c" stroke-width="22"/>
+  </g>
+  <circle cx="868" cy="256" r="38" fill="#e8b48c"/><path d="M828 262q-8-50 42-50 30 0 36 28-30 8-46-2-4 24-32 24z" fill="#3a2418"/>
+  </g>
+</svg>
